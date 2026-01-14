@@ -15,6 +15,9 @@ class ProductViewModel : ViewModel() {
     var productList by mutableStateOf<List<ProductItem>>(emptyList())
         private set
 
+    var isLoading by mutableStateOf(true)
+        private set
+
     init {
         Log.d("VM_TEST", "🔥 ProductViewModel INIT called")
         fetchProducts()
@@ -26,11 +29,15 @@ class ProductViewModel : ViewModel() {
         viewModelScope.launch {
             Log.d("VM_TEST", "launching scope  ")
             try {//converting the object to the list
+                isLoading=true
                 val response = RetrofitInstance.api.getProducts()
                 productList = response.products
             } catch (e: Exception) {
                 Log.e("VM_TEST", "Network error", e)
                 productList = emptyList() // safe fallback
+            }
+            finally {
+                isLoading = false //  stop loading
             }
         }
     }

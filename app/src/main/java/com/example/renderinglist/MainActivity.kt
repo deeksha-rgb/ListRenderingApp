@@ -7,6 +7,7 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -34,7 +35,7 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize()
                 ) {
                     val viewModel: ProductViewModel = viewModel()
-                    ProductListScreen(viewModel.productList)
+                    ProductListScreen(viewModel.productList,viewModel.isLoading)
                 }
             }
         }
@@ -43,15 +44,24 @@ class MainActivity : ComponentActivity() {
 
 
 @Composable
-fun ProductListScreen(products: List<ProductItem>) {
+fun ProductListScreen(products: List<ProductItem>,
+                      isLoading: Boolean) {
 
     when {
+        isLoading -> {
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                CircularProgressIndicator()
+            }
+        }
         products.isEmpty() -> {
             Box(
                 modifier = Modifier.fillMaxSize(),
                 contentAlignment = Alignment.Center
             ) {
-                Text("No data / Network issue")
+                Text("No products found")
             }
         }
 
